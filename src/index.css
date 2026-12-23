@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-black: #07070A;
+  --color-paper-white: #F5F5F5;
+  --color-corner-red: #E5242A;
+  --color-corner-blue: #1E5BFF;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+}
+
+@layer base {
+  html {
+    background-color: #07070A;
+    color: #F5F5F5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 3.5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #07070A;
+    color: #F5F5F5;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F5F5F5;
+    outline-offset: 2px;
+  }
+}
+
+/* 墨とハーフトーンの劇画テクスチャ（手前レイヤー） */
+.gekiga-halftone {
+  background-image:
+    radial-gradient(rgba(245, 245, 245, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(30, 91, 255, 0.08) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(229, 36, 42, 0.08) 1.25px, transparent 1.25px);
+  background-size: 16px 16px, 28px 28px, 28px 28px;
+  background-position: 0 0, 0 0, 14px 14px;
+}
+
+/* 筆文字風の荒い縁取り（極太タイトル用） */
+.brush-outline {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #07070A;
+  text-shadow:
+    -2px -2px 0 #07070A,
+    2px -2px 0 #07070A,
+    -2px 2px 0 #07070A,
+    2px 2px 0 #07070A,
+    0 6px 24px rgba(0, 0, 0, 0.85);
+}
+
+.brush-outline-red {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #07070A;
+  text-shadow:
+    -2px -2px 0 #07070A,
+    2px -2px 0 #07070A,
+    -2px 2px 0 #07070A,
+    2px 2px 0 #07070A,
+    0 0 28px rgba(229, 36, 42, 0.55),
+    0 8px 24px rgba(0, 0, 0, 0.9);
+}
+
+.brush-outline-blue {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px #07070A;
+  text-shadow:
+    0 0 24px rgba(30, 91, 255, 0.5),
+    0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+/* セクションの切れ目に斜めに走る光の筋（1種類のみ・点滅頻度1Hz未満） */
+@keyframes diagonal-beam-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-28deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-28deg);
+    opacity: 0;
+  }
+}
+
+.beam-sweep {
+  animation: diagonal-beam-sweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .beam-sweep {
+    animation: none;
+    transform: translate3d(35%, 0, 0) skewX(-28deg);
+    opacity: 0.45;
+  }
+}
+
+/* 斜めカットのセクション境界 */
+.slash-clip-button {
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
